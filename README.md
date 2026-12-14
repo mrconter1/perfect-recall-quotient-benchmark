@@ -2,7 +2,11 @@
 
 PRQ Benchmark is a benchmark designed to measure the perfect recall capabilities of large language models. Unlike traditional benchmarks, PRQ focuses specifically on a model's ability to retrieve exact information from previously read scientific papers, providing a quantitative measure of an AI's memory and recall precision.
 
+Each question gives the model an exact quote from a highly cited scientific paper (`data.json`) and asks for the paper's title. An answer counts only if the title matches exactly.
+
 ## 📊 Benchmark Results
+
+Results from August 2024:
 
 <div align="center">
 
@@ -27,19 +31,19 @@ PRQ Benchmark is a benchmark designed to measure the perfect recall capabilities
 ### 📋 Prerequisites
 
 - Python 3.9+
-- Access to AI models for testing
+- An [OpenRouter](https://openrouter.ai/) API key
 
 ### 💻 Installation
 
 1. Clone the repository:
    ```
-   git clone https://github.com/yourusername/prq-benchmark
-   cd prq-benchmark
+   git clone https://github.com/mrconter1/perfect-recall-quotient-benchmark
+   cd perfect-recall-quotient-benchmark
    ```
 
 2. Install required packages:
    ```
-   pip install -r requirements.txt
+   pip install openai aiolimiter tabulate tqdm
    ```
 
 ### 🖥️ Usage
@@ -47,8 +51,11 @@ PRQ Benchmark is a benchmark designed to measure the perfect recall capabilities
 Run the main script:
 
 ```
-python run_benchmark.py
+export OPENROUTER_API_KEY='your-openrouter-api-key'
+python main.py
 ```
+
+The models and the number of attempts per question are set in `main.py`.
 
 ## 👥 Contributing
 
